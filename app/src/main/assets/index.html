@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#101116">
+<title>SMART GOAL MATRIX</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{
+ --bg:#f4f8f6;--surface:#fff;--surface2:#f7f9ff;--ink:#24352f;--muted:#718078;
+ --green:#208b5a;--green2:#dff5e8;--blue:#477be8;--blue2:#e8efff;
+ --orange:#f39a38;--orange2:#fff0dc;--pink:#e8799a;--pink2:#ffedf3;
+ --purple:#8b72dc;--purple2:#f0ebff;--teal:#42b9ae;--line:#e7eee9;
+ --shadow:0 8px 24px rgba(40,76,58,.08)
+}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(180deg,#e9f8ef 0,#f6f9ff 38%,#f8f8fc 100%);color:var(--ink);font-family:Vazirmatn,Tahoma,sans-serif;min-height:100vh}
+header{padding:18px 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800;letter-spacing:.2px;color:#176d48;font-size:17px}
+.tag{font-size:11px;color:#47745e;background:#fff;border:1px solid #dceee3;border-radius:20px;padding:6px 11px;white-space:nowrap}
+main{padding:8px 16px 112px;max-width:760px;margin:auto}
+.hero{background:linear-gradient(125deg,#168653,#2eaa79 55%,#5ac5ad);color:#fff;border-radius:25px;padding:22px 19px;box-shadow:0 14px 28px rgba(29,139,89,.2);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:190px;height:190px;border-radius:50%;background:#ffffff16;left:-65px;top:-85px}
+.eyebrow{color:#e1fff0;font-size:12px;font-weight:600;position:relative;z-index:1}
+.hero h1{font-size:23px;line-height:1.7;margin:8px 0 4px;position:relative;z-index:1}
+.hero p{color:#e9fff2;font-size:13px;line-height:1.9;margin:0 0 16px;position:relative;z-index:1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:relative;z-index:1}
+.stat{background:#ffffff20;border:1px solid #ffffff38;border-radius:15px;padding:11px 8px;backdrop-filter:blur(5px)}
+.stat b{display:block;color:#fff;font-size:21px}.stat span{font-size:10px;color:#eafff1}
+.section-title{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:23px 2px 11px}
+.section-title h2{font-size:17px;margin:0;font-weight:800}.section-title small{color:var(--muted);font-size:11px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:19px;padding:15px;margin-bottom:11px;box-shadow:var(--shadow)}
+.goal{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.goal h3{margin:0;font-size:15px}.goal p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
+.pill{font-size:11px;background:var(--green2);color:#16764b;border-radius:20px;padding:6px 10px;white-space:nowrap;font-weight:700}
+.progress{height:9px;background:#edf1f4;border-radius:10px;overflow:hidden;margin-top:12px}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,#35b77c,#65c9bd);border-radius:10px}
+button{font-family:inherit;cursor:pointer;border:0;font-size:13px}
+.primary{background:linear-gradient(135deg,#239b64,#38b783);color:#fff;font-weight:800;border-radius:15px;padding:14px 16px;width:100%;margin-top:13px;box-shadow:0 7px 16px #249b6428}
+.ghost{background:#f2f6f4;border:1px solid #e5eee8;color:#35624b;border-radius:12px;padding:9px 12px;font-family:inherit}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cell{width:100%;background:#fff;border:1px solid var(--line);border-radius:15px;min-height:91px;padding:10px 6px;text-align:center;color:var(--ink);font-family:inherit;box-shadow:0 4px 12px #294b3810}
+.cell:nth-child(4n+1){background:#effaf3}.cell:nth-child(4n+2){background:#eef3ff}.cell:nth-child(4n+3){background:#fff5e9}
+.cell.center{border-color:#f1c56d;background:linear-gradient(145deg,#fff1ce,#ffe3a3)}
+.cell b{display:block;color:#27865b;font-size:19px}.cell span{font-size:11px;line-height:1.7;display:block}
+.list{display:grid;gap:8px}.item{display:flex;gap:9px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:13px;padding:11px;box-shadow:0 3px 10px #294b3808}
+.item input{accent-color:#239b64;width:19px;height:19px;margin-top:3px}
+.item label{font-size:13px;line-height:1.8;flex:1}.item.done label{text-decoration:line-through;color:#9aa59f}
+.muted{color:var(--muted);font-size:12px;line-height:1.8}
+input[type=text],input[type=number],input[type=date],select,textarea{background:#fbfdfc;color:var(--ink);border:1px solid #dfeae3;border-radius:12px;padding:12px;font-family:inherit;width:100%;outline:none;font-size:13px}
+input:focus,select:focus,textarea:focus{border-color:#65bd8d;box-shadow:0 0 0 3px #dff5e8}
+nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(18px);border-top:1px solid #e5eee8;display:flex;justify-content:space-around;padding:9px 5px calc(9px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 -6px 22px #345b4510}
+nav button{background:none;color:#84938b;font-size:11px;display:grid;gap:4px;justify-items:center;min-width:54px}
+nav button.active{color:#188653;font-weight:800}
+nav strong{font-size:21px;font-weight:500;line-height:1.1}
+.view{display:none}.view.active{display:block}
+.task-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:7px}
+.task-meta span{font-size:10px;color:#60766a;background:#f1f6f3;padding:4px 8px;border-radius:9px}
+.task-actions{display:flex;gap:6px;align-items:center}
+.task-actions select{width:auto;max-width:120px;padding:7px;font-size:11px}
+.task-form{display:grid;gap:9px}.task-form label{font-size:12px;color:#60766a;font-weight:600}.task-form button{margin-top:4px}
+.task-check{accent-color:#239b64;width:18px;height:18px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}
+.back{color:#23885b;background:none;padding:7px 0;font-family:inherit;font-weight:700}
+.backup-card{background:linear-gradient(135deg,#f0ebff,#eef5ff);border:1px solid #e1dcfb}
+.backup-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.backup-actions button{padding:12px 8px;border-radius:13px;font-weight:700}
+.backup-export{background:#477be8;color:#fff}.backup-import{background:#fff;color:#477be8;border:1px solid #cbd9ff}
+.feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}
+.home-quick{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+.home-tile{border:1px solid var(--line);border-radius:16px;padding:13px;background:linear-gradient(145deg,#fff,#f2f8ff);text-align:right;color:var(--ink);box-shadow:var(--shadow)}
+.home-tile b{display:block;font-size:19px;color:var(--green)}.home-tile span{font-size:11px;color:var(--muted)}
+.home-action{display:flex;align-items:center;gap:9px;padding:11px;border:1px solid var(--line);border-radius:13px;background:#fff;margin-bottom:8px}
+.home-action .action-text{flex:1;font-size:12px;line-height:1.7}.home-action small{display:block;color:var(--muted);font-size:10px}
+.cell{position:relative;transition:transform .18s ease,box-shadow .18s ease;overflow:hidden}
+.cell:active{transform:scale(.97)}
+.cell .mini-progress{height:5px;background:#ffffffa8;border-radius:8px;margin:7px 3px 0;overflow:hidden}
+.cell .mini-progress i{display:block;height:100%;background:#269b68;border-radius:8px}
+.cell .cell-pct{font-size:10px;color:#527263;margin-top:3px}
+.goal-edit-row{display:flex;gap:7px;margin-top:10px}.goal-edit-row button{flex:1}
+.note-box{margin-top:9px;background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:10px}
+.note-box textarea{min-height:64px}
+.reminder-line{font-size:11px;color:#9b6b22;margin-top:5px}
+.feature{padding:13px;border-radius:15px;background:#f5f8ff;border:1px solid #e8edfb}
+.feature b{display:block;font-size:13px;margin-bottom:4px}.feature small{font-size:11px;color:var(--muted)}
+.toast{position:fixed;left:16px;right:16px;bottom:92px;background:#234b37;color:#fff;padding:12px 15px;border-radius:13px;box-shadow:var(--shadow);z-index:10;text-align:center;font-size:12px;display:none}
+@media(min-width:600px){main{padding-top:18px}.cell{min-height:105px}.cell span{font-size:12px}}
+
+.module-form{display:grid;gap:9px}
+.module-form label{font-size:12px;color:#60766a;font-weight:600}
+.module-list{display:grid;gap:9px}
+.module-record{background:#fff;border:1px solid var(--line);border-radius:15px;padding:13px;box-shadow:0 4px 12px #294b3808}
+.module-record h3{margin:0 0 5px;font-size:14px}
+.module-record p{margin:4px 0;color:var(--muted);font-size:12px;line-height:1.8;white-space:pre-wrap}
+.module-record .meta{font-size:10px;color:#47745e;background:#eff8f2;border-radius:8px;padding:4px 7px;display:inline-block;margin:3px}
+.module-record button{margin-top:7px}
+</style></head>
+<body>
+<header><div class="brand">SMART GOAL MATRIX</div><div class="tag">PERSONAL & BUSINESS EDITION · 1.6</div></header>
+<main>
+<section id="home" class="view active">
+<div class="hero"><div class="eyebrow">داشبورد هوشمند شخصی و کاری</div><h1>امروز یک قدم به هدف‌هایت نزدیک‌تر شو.</h1><p>وضعیت هدف‌ها، اقدام‌ها و کارهای پیش‌رو را یک‌جا ببین.</p>
+<div class="stats"><div class="stat"><b id="goalCount">۱</b><span>هدف فعال</span></div><div class="stat"><b id="taskCount">۶۴</b><span>اقدام برنامه‌ریزی‌شده</span></div><div class="stat"><b id="doneCount">۰</b><span>اقدام انجام‌شده</span></div></div></div>
+<div class="home-quick">
+ <button class="home-tile" onclick="show('tasksView');renderTasks()"><b id="openTaskCount">۰</b><span>تسک باز</span></button>
+ <button class="home-tile" onclick="show('report')"><b id="overallProgress">۰٪</b><span>میانگین پیشرفت اهداف</span></button>
+ <button class="home-tile" onclick="newGoal()"><b>＋</b><span>ایجاد هدف جدید</span></button>
+ <button class="home-tile" onclick="show('matrix')"><b>▦</b><span>مشاهده ماندالا</span></button>
+</div>
+<div class="section-title"><h2>هدف‌های من</h2><small>پیشرفت و مدیریت هر هدف</small></div>
+<div id="goalCards"></div>
+<div class="section-title"><h2>اقدام‌های نزدیک</h2><small>کارهای دارای مهلت</small></div><div id="homeUpcoming"></div>
+<button class="primary" onclick="newGoal()">＋ ایجاد هدف جدید</button>
+</section>
+<section id="matrix" class="view">
+<button class="back" onclick="show('home')">← بازگشت به داشبورد</button>
+<div class="section-title"><h2 id="matrixTitle">جدول ماندالا</h2><small>۹ خانه · ۸ محور</small></div>
+<div class="card"><div class="goal"><div><h3 id="matrixGoalTitle">هدف اصلی</h3><p id="matrixGoalDetail">برای ویرایش عنوان و محورهای اصلی از دکمه ویرایش استفاده کن.</p></div><span class="pill" id="matrixGoalPct">۰٪</span></div><div class="progress"><i id="matrixGoalBar" style="width:0%"></i></div><div class="goal-edit-row"><button class="ghost" onclick="editGoalAll()">✎ ویرایش هدف و ۸ محور</button><button class="ghost" onclick="editGoalNote()">📝 یادداشت هدف</button></div></div>
+<div class="grid" id="mandala"></div>
+</section>
+<section id="axis" class="view">
+<button class="back" onclick="show('matrix')">← بازگشت به ماندالا</button>
+<div class="section-title"><h2 id="axisTitle">اقدامات محور</h2><small id="axisProgress"></small></div>
+<div class="list" id="tasks"></div>
+</section>
+<section id="new" class="view">
+<div class="section-title"><h2>تعریف هدف جدید</h2><small>شروع با یک نتیجه روشن</small></div>
+<div class="card"><label class="muted">عنوان هدف</label><input id="newTitle" type="text" placeholder="مثلاً خرید خودرو"><br><br><label class="muted">نتیجه یا بودجه هدف</label><input id="newDetail" type="text" placeholder="مثلاً خرید تا پایان ۶ ماه"><button class="primary" onclick="createGoal()">ساخت ماندالا</button></div>
+<p class="muted">در نسخه اولیه، برای هدف جدید ۸ محور و ۶۴ اقدام عمومی ساخته می‌شود. می‌توانی همه عنوان‌ها را بعداً ویرایش کنی.</p>
+</section>
+<section id="tasksView" class="view">
+<div class="section-title"><h2>مدیریت تسک‌ها</h2><small id="taskSummary">برنامه اجرایی اهداف</small></div>
+<div class="card task-form">
+<label>عنوان تسک جدید</label><input id="taskTitle" type="text" placeholder="مثلاً تماس با فروشنده خودرو">
+<label>هدف مرتبط</label><select id="taskGoal"></select>
+<label>اولویت</label><select id="taskPriority"><option value="medium">متوسط</option><option value="high">بالا</option><option value="low">پایین</option></select>
+<label>مهلت انجام</label><input id="taskDue" type="date">
+<button class="primary" onclick="createTask()">＋ افزودن تسک</button>
+</div>
+<div class="section-title"><h2>فهرست تسک‌ها</h2><small>قابل پیگیری و ذخیره روی دستگاه</small></div>
+<div id="taskList"></div>
+</section>
+<section id="report" class="view">
+<div class="section-title"><h2>گزارش پیشرفت</h2><small>نمای کلی هدف انتخاب‌شده</small></div><div id="reportBody" class="card"></div>
+</section>
+
+
+<section id="modules" class="view">
+ <div class="section-title"><h2>فضاهای کاری و امکانات</h2><small>شخصی · کسب‌وکار · مشترک</small></div>
+ <div class="feature-grid">
+  <button class="feature" onclick="openModule('projects')"><b>📁 پروژه‌ها</b><small>برنامه‌ها و نقاط عطف</small></button>
+  <button class="feature" onclick="openModule('team')"><b>👥 تیم و کارکنان</b><small>اعضا و مسئولیت‌ها</small></button>
+  <button class="feature" onclick="openModule('calendar')"><b>🗓 تقویم و زمان</b><small>مهلت‌ها و جلسات</small></button>
+  <button class="feature" onclick="openModule('finance')"><b>💰 مالی اهداف</b><small>بودجه و هزینه واقعی</small></button>
+  <button class="feature" onclick="openModule('notes')"><b>📝 یادداشت و دانش</b><small>یادداشت‌ها و ایده‌ها</small></button>
+  <button class="feature" onclick="openModule('habits')"><b>🌱 عادت‌ها</b><small>پیگیری استمرار</small></button>
+  <button class="feature" onclick="openModule('meetings')"><b>📌 جلسات</b><small>دستور جلسه و صورت‌جلسه</small></button>
+  <button class="feature" onclick="openModule('kpi')"><b>📊 KPI و OKR</b><small>شاخص و نتیجه کلیدی</small></button>
+  <button class="feature" onclick="openModule('ai')"><b>🤖 دستیار هوشمند</b><small>پیشنهادهای مبتنی بر داده</small></button>
+  <button class="feature" onclick="openModule('search')"><b>🔎 جست‌وجوی سراسری</b><small>پیدا کردن اطلاعات</small></button>
+ </div>
+ <div class="section-title"><h2>فضای فعال</h2><small>شخصی و کاری</small></div>
+ <div class="card">
+  <label class="muted">فضای کاری</label>
+  <select id="workspace" onchange="setWorkspace(this.value)">
+   <option value="personal">شخصی</option><option value="business">کسب‌وکار</option><option value="shared">مشترک / تیمی</option>
+  </select>
+  <p class="muted">در این نسخه، برچسب فضای کاری روی رکوردهای جدید ذخیره می‌شود. حساب کاربری چندنفره و همگام‌سازی ابری هنوز فعال نیست.</p>
+ </div>
+</section>
+<section id="moduleDetail" class="view">
+ <button class="back" onclick="show('modules')">← بازگشت به امکانات</button>
+ <div class="section-title"><h2 id="moduleTitle">امکانات</h2><small id="moduleSubtitle"></small></div>
+ <div id="moduleForm" class="card"></div>
+ <div id="moduleList"></div>
+</section>
+
+<section id="backup" class="view">
+ <div class="section-title"><h2>پشتیبان‌گیری و امنیت اطلاعات</h2><small>نسخه ۱.۴</small></div>
+ <div class="card backup-card">
+  <div class="eyebrow" style="color:#6e5bb6">حفظ اطلاعات شما</div>
+  <h3 style="margin:7px 0 5px;font-size:17px">از اهداف و برنامه‌هایت نسخه پشتیبان داشته باش</h3>
+  <p class="muted">فایل پشتیبان شامل اهداف، محورهای ماندالا، اقدامات، تسک‌ها و وضعیت آن‌هاست.</p>
+  <div class="backup-actions">
+   <button class="backup-export" onclick="backupNow()">⬇ دریافت فایل پشتیبان</button>
+   <button class="backup-import" onclick="restoreFromBackup()">↥ بازیابی پشتیبان</button>
+  </div>
+ </div>
+ <div class="card">
+  <h3 style="margin:0 0 8px">پشتیبان در فضای ابری</h3>
+  <p class="muted">برای ذخیره در Google Drive یا فضای ابری دیگر، هنگام دریافت فایل پشتیبان، محل ذخیره را انتخاب کن. برای بازیابی نیز همان فایل را انتخاب کن.</p>
+  <div class="feature-grid">
+   <div class="feature"><b>☁️ ذخیره ابری</b><small>انتخاب Google Drive از پنجره ذخیره اندروید</small></div>
+   <div class="feature"><b>📱 ذخیره محلی</b><small>ذخیره در حافظه گوشی یا پوشه دلخواه</small></div>
+  </div>
+ </div>
+ <div class="card">
+  <h3 style="margin:0 0 8px">وضعیت اطلاعات</h3>
+  <p class="muted" id="backupStatus">اطلاعات فعلی روی همین دستگاه ذخیره می‌شود.</p>
+  <button class="ghost" onclick="updateBackupStatus()">به‌روزرسانی وضعیت</button>
+ </div>
+ <p class="muted">پیشنهاد: پس از تغییرات مهم، یک فایل پشتیبان بگیر و آن را در فضای ابری یا محل امن دیگری نگه دار.</p>
+</section>
+</main>
+<nav>
+<button class="active" onclick="show('home',this)"><strong>⌂</strong>خانه</button>
+<button onclick="show('matrix',this)"><strong>▦</strong>ماندالا</button>
+<button onclick="show('tasksView',this);renderTasks()"><strong>✓</strong>تسک‌ها</button>
+<button onclick="show('report',this)"><strong>◷</strong>گزارش</button><button onclick="show('modules',this)"><strong>✦</strong>امکانات</button>
+<button onclick="show('backup',this);updateBackupStatus()"><strong>☁</strong>پشتیبان</button>
+</nav>
+<div id="toast" class="toast"></div>
+<script>
+const defaultAxes=[
+["تأمین مالی",["تعیین قیمت هدف خودرو","محاسبه سرمایه اولیه","تعیین پس‌انداز ماهانه","بررسی درآمد و هزینه‌ها","محاسبه هزینه‌های جانبی خرید","تعیین ذخیره اضطراری","بررسی روش حفظ ارزش پول","تعیین سقف نهایی بودجه"]],
+["شناخت بازار",["بررسی بازار خودرو","شناسایی خودروهای موجود در بودجه","مقایسه قیمت صفر و کارکرده","بررسی روند قیمت‌ها","شناسایی خودروهای کم‌استهلاک","بررسی فراوانی قطعات","بررسی هزینه تعمیرات","تهیه فهرست ۵ گزینه مناسب"]],
+["انتخاب خودرو",["انتخاب نوع بدنه","تعیین اولویت کیفیت","تعیین اولویت مصرف سوخت","تعیین اولویت ایمنی","تعیین امکانات رفاهی","تعیین فضای داخلی","بررسی بازار فروش مجدد","انتخاب سه گزینه نهایی"]],
+["کارشناسی فنی",["بررسی موتور","بررسی گیربکس","بررسی سیستم تعلیق","بررسی شاسی","بررسی بدنه و رنگ","بررسی سیستم برق","بررسی کارکرد واقعی","کارشناسی مستقل خودرو"]],
+["مدیریت ریسک",["بررسی افت قیمت احتمالی","محاسبه هزینه بیمه","محاسبه هزینه انتقال","محاسبه هزینه سرویس اولیه","بررسی ریسک خرابی","استعلام وضعیت حقوقی","تعیین حداقل نقدینگی باقی‌مانده","تعیین شرایط انصراف از خرید"]],
+["مذاکره و خرید",["پیدا کردن فروشنده معتبر","دریافت قیمت پیشنهادی","مقایسه فروشندگان","بررسی مدارک فروشنده","بازدید حضوری","مذاکره قیمت","تنظیم قرارداد","پرداخت امن وجه"]],
+["انتقال مالکیت",["بررسی سند مالکیت","بررسی اصالت مدارک","استعلام خلافی","بررسی بدهی‌های خودرو","انجام مراحل انتقال","دریافت مدارک","اطمینان از بیمه معتبر","تحویل خودرو و کلیدها"]],
+["نگهداری و مالکیت",["سرویس اولیه","بررسی روغن و فیلترها","بررسی لاستیک‌ها","بررسی ترمزها","تنظیم برنامه سرویس دوره‌ای","ثبت هزینه‌های خودرو","بررسی دوره‌ای سلامت فنی","ارزیابی رضایت از خرید پس از سه ماه"]]
+];
+const generic=["تعریف نتیجه دقیق","بررسی وضعیت فعلی","تعیین منابع موردنیاز","شناسایی موانع","انتخاب راهبرد مناسب","تعیین زمان اجرا","اجرای اقدام","ارزیابی نتیجه"];
+// Safe storage loading + migration from older app schemas.
+function readStore(key,fallback){try{const raw=localStorage.getItem(key);return raw?JSON.parse(raw):fallback;}catch(e){console.warn("Storage parse error:",key,e);return fallback;}}
+function normalizeGoal(g,index){
+ const sourceAxes=Array.isArray(g?.axes)?g.axes:[];
+ const axes=Array.from({length:8},(_,i)=>{
+  const a=sourceAxes[i]||{};
+  const sourceTasks=Array.isArray(a.tasks)?a.tasks:(Array.isArray(a.actions)?a.actions:[]);
+  const fallback=defaultAxes[i]||["محور "+(i+1),generic];
+  const items=Array.from({length:8},(_,j)=>{const t=sourceTasks[j];return {title:String(typeof t==="string"?t:(t?.title||fallback[1][j]||generic[j]||"اقدام "+(j+1))),done:Boolean(t?.done??t?.completed??false),note:String(t?.note||""),reminder:String(t?.reminder||""),attachments:Array.isArray(t?.attachments)?t.attachments:[]};});
+  return {name:String(a.name||a.title||fallback[0]),note:String(a.note||""),reminder:String(a.reminder||""),tasks:items};
+ });
+ return {id:Number(g?.id)||Date.now()+index,title:String(g?.title||g?.name||"هدف بدون عنوان"),detail:String(g?.detail||g?.description||""),note:String(g?.note||""),reminder:String(g?.reminder||""),axes};
+}
+let data=readStore("sgm_data",null);
+if(!Array.isArray(data)||!data.length){data=[{id:1,title:"خرید خودروی شخصی",detail:"بودجه هدف: ۱ میلیارد تومان · مهلت: ۶ ماه",axes:defaultAxes.map(x=>({name:x[0],tasks:x[1].map(t=>({title:t,done:false}))}))}];}
+data=data.map(normalizeGoal);
+let tasks=readStore("sgm_tasks",[]);
+if(!Array.isArray(tasks))tasks=[];
+tasks=tasks.filter(t=>t&&typeof t==="object").map((t,i)=>({id:Number(t.id)||Date.now()+i,title:String(t.title||t.name||"تسک بدون عنوان"),goalId:Number(t.goalId)||data[0].id,axisIndex:Number.isInteger(t.axisIndex)?t.axisIndex:null,actionIndex:Number.isInteger(t.actionIndex)?t.actionIndex:null,status:["new","doing","done"].includes(t.status)?t.status:(t.done?"done":"new"),priority:["low","medium","high"].includes(t.priority)?t.priority:"medium",dueDate:String(t.dueDate||""),createdAt:t.createdAt||new Date().toISOString()}));
+localStorage.setItem("sgm_data",JSON.stringify(data));localStorage.setItem("sgm_tasks",JSON.stringify(tasks));
+let current=0,axisIndex=0;
+function saveTasks(){localStorage.setItem("sgm_tasks",JSON.stringify(tasks));renderTasks();}
+function priorityLabel(p){return p==="high"?"بالا":p==="low"?"پایین":"متوسط";}
+function statusLabel(s){return s==="done"?"تکمیل‌شده":s==="doing"?"در حال انجام":"جدید";}
+function createTask(prefill=""){
+ const title=(prefill||document.getElementById("taskTitle").value).trim();
+ if(!title){alert("عنوان تسک را وارد کن.");return;}
+ const goalSelect=document.getElementById("taskGoal");
+ if(!data.length){alert("ابتدا یک هدف بساز.");return;}
+ const goalId=goalSelect&&goalSelect.value?Number(goalSelect.value):active().id;
+ tasks.unshift({id:Date.now(),title,goalId,axisIndex:prefill?axisIndex:null,actionIndex:null,status:"new",priority:document.getElementById("taskPriority")?.value||"medium",dueDate:document.getElementById("taskDue")?.value||"",createdAt:new Date().toISOString()});
+ const input=document.getElementById("taskTitle");if(input)input.value="";
+ saveTasks();
+}
+function renderTasks(){
+ const goalSelect=document.getElementById("taskGoal");
+ if(goalSelect){const old=goalSelect.value;goalSelect.innerHTML=data.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join("");if(data.some(g=>String(g.id)===old))goalSelect.value=old;}
+ const list=document.getElementById("taskList");if(!list)return;
+ const summary=tasks.filter(t=>t.status!=="done").length;
+ document.getElementById("taskSummary").textContent=`${summary.toLocaleString("fa-IR")} تسک باز · ${tasks.length.toLocaleString("fa-IR")} تسک`;
+ list.innerHTML=tasks.length?tasks.map(t=>{const g=data.find(x=>x.id===t.goalId);return `<div class="card"><div class="goal"><div><h3>${esc(t.title)}</h3><div class="task-meta"><span>${esc(g?g.title:"هدف حذف‌شده")}</span><span>اولویت: ${priorityLabel(t.priority)}</span>${t.dueDate?`<span>مهلت: ${t.dueDate}</span>`:""}</div></div><div class="task-actions"><select aria-label="وضعیت تسک" onchange="setTaskStatus(${t.id},this.value)"><option value="new" ${t.status==="new"?"selected":""}>جدید</option><option value="doing" ${t.status==="doing"?"selected":""}>در حال انجام</option><option value="done" ${t.status==="done"?"selected":""}>تکمیل</option></select></div></div><button class="ghost" style="margin-top:10px" onclick="deleteTask(${t.id})">حذف تسک</button></div>`}).join(""):'<div class="card muted">هنوز تسکی ثبت نشده است. از فرم بالا یک تسک بساز.</div>';
+}
+function setTaskStatus(id,status){const t=tasks.find(x=>x.id===id);if(t){t.status=status;saveTasks();}}
+function deleteTask(id){if(confirm("این تسک حذف شود؟")){tasks=tasks.filter(t=>t.id!==id);saveTasks();}}
+function addTaskForAction(i,j){const title=active().axes[i].tasks[j].title;tasks.unshift({id:Date.now(),title,goalId:active().id,axisIndex:i,actionIndex:j,status:"new",priority:"medium",dueDate:"",createdAt:new Date().toISOString()});saveTasks();alert("تسک به فهرست مدیریت تسک‌ها اضافه شد.");}
+
+function save(){localStorage.setItem("sgm_data",JSON.stringify(data));render();}
+function active(){if(!Array.isArray(data)||!data.length)return null;if(current<0||current>=data.length)current=0;return data[current]}
+function counts(g){let all=g.axes.flatMap(a=>a.tasks);return {total:all.length,done:all.filter(t=>t.done).length}}
+function pct(g){let c=counts(g);return c.total?Math.round(c.done/c.total*100):0}
+
+const moduleKeys=["projects","team","notes","habits","finance","meetings","kpi","ideas","calendarItems"];
+const moduleLabels={projects:"پروژه‌ها",team:"تیم و کارکنان",notes:"یادداشت‌ها",habits:"عادت‌ها",finance:"مالی اهداف",meetings:"جلسات",kpi:"KPI و OKR",ideas:"ایده‌ها",calendarItems:"رویدادها"};
+let modules={};
+moduleKeys.forEach(k=>{try{modules[k]=JSON.parse(localStorage.getItem("sgm_"+k)||"[]")}catch(e){modules[k]=[]}});
+let activeWorkspace=localStorage.getItem("sgm_workspace")||"personal";
+let currentModule="projects";
+function saveModule(k){localStorage.setItem("sgm_"+k,JSON.stringify(modules[k]));}
+function setWorkspace(v){activeWorkspace=v;localStorage.setItem("sgm_workspace",v);toast("فضای کاری تغییر کرد.");}
+function openModule(k){
+ currentModule=k;
+ const titles={projects:"مدیریت پروژه‌ها",team:"تیم و کارکنان",calendar:"تقویم و برنامه‌ریزی",finance:"بودجه و هزینه اهداف",notes:"یادداشت‌ها و دانش شخصی",habits:"عادت‌سازی",meetings:"جلسات و صورت‌جلسه",kpi:"شاخص‌های KPI و OKR",ai:"دستیار هوشمند",search:"جست‌وجوی سراسری"};
+ document.getElementById("moduleTitle").textContent=titles[k]||"امکانات";
+ document.getElementById("moduleSubtitle").textContent="فضای فعال: "+({personal:"شخصی",business:"کسب‌وکار",shared:"مشترک"}[activeWorkspace]);
+ renderModule(k);show("moduleDetail");
+}
+function addRecord(k,fields){
+ if(!modules[k])modules[k]=[];
+ if(!String(fields.title||"").trim()){toast("لطفاً عنوان را وارد کن.");return;}
+ const rec={id:Date.now()+Math.floor(Math.random()*1000),createdAt:new Date().toISOString(),workspace:activeWorkspace,...fields};
+ modules[k].unshift(rec);saveModule(k);renderModule(currentModule);toast("اطلاعات ذخیره شد.");
+}
+function removeRecord(k,id){if(!confirm("این مورد حذف شود؟"))return;modules[k]=modules[k].filter(x=>x.id!==id);saveModule(k);renderModule(currentModule);}
+function formMarkup(k){
+ const field=(label,id,placeholder,type="text")=>`<label>${label}</label><input id="${id}" type="${type}" placeholder="${placeholder}">`;
+ const area=(label,id,placeholder)=>`<label>${label}</label><textarea id="${id}" rows="3" placeholder="${placeholder}"></textarea>`;
+ const btn=(label,fn)=>`<button class="primary" onclick="${fn}">${label}</button>`;
+ if(k==="projects")return `<div class="module-form">${field("نام پروژه","mTitle","مثلاً توسعه فروش سازمانی")}${field("تاریخ پایان","mDate","","date")}${area("شرح و نتیجه مورد انتظار","mDesc","خروجی پروژه چیست؟")}${btn("＋ افزودن پروژه","submitModule('projects')")}</div>`;
+ if(k==="team")return `<div class="module-form">${field("نام عضو تیم","mTitle","نام و نام خانوادگی")}${field("سمت یا نقش","mRole","مثلاً مدیر فروش")}${field("اطلاعات تماس","mDate","تلفن یا ایمیل")}${btn("＋ افزودن عضو","submitModule('team')")}</div>`;
+ if(k==="notes")return `<div class="module-form">${field("عنوان","mTitle","عنوان یادداشت")}${area("متن یادداشت","mDesc","ایده یا نکته خود را بنویس")}${btn("＋ ذخیره یادداشت","submitModule('notes')")}</div>`;
+ if(k==="habits")return `<div class="module-form">${field("نام عادت","mTitle","مثلاً مطالعه روزانه")}${field("هدف تکرار","mRole","روزانه، هفتگی یا ماهانه")}${btn("＋ ثبت عادت","submitModule('habits')")}</div>`;
+ if(k==="finance")return `<div class="module-form">${field("عنوان هزینه یا بودجه","mTitle","مثلاً بودجه تبلیغات")}${field("مبلغ (تومان)","mAmount","مبلغ","number")}<label>نوع</label><select id="mType"><option value="budget">بودجه</option><option value="expense">هزینه واقعی</option></select>${area("توضیحات","mDesc","شرح هزینه یا منبع تأمین")}${btn("＋ ثبت مالی","submitModule('finance')")}</div>`;
+ if(k==="meetings")return `<div class="module-form">${field("عنوان جلسه","mTitle","جلسه برنامه‌ریزی")}${field("تاریخ جلسه","mDate","","date")}${area("دستور جلسه / صورت‌جلسه","mDesc","موضوع‌ها، تصمیم‌ها و پیگیری‌ها")}${btn("＋ ثبت جلسه","submitModule('meetings')")}</div>`;
+ if(k==="kpi")return `<div class="module-form">${field("عنوان شاخص یا نتیجه کلیدی","mTitle","مثلاً افزایش فروش")}${field("مقدار هدف","mTarget","هدف عددی","number")}${field("مقدار فعلی","mCurrent","مقدار فعلی","number")}${btn("＋ افزودن شاخص","submitModule('kpi')")}</div>`;
+ if(k==="calendar")return `<div class="module-form">${field("عنوان رویداد","mTitle","جلسه، موعد یا کار")}${field("تاریخ","mDate","","date")}${field("ساعت","mTime","","time")}${btn("＋ افزودن رویداد","submitModule('calendarItems')")}</div>`;
+ if(k==="ai")return `<div class="module-form"><p class="muted">این دستیار در این نسخه تحلیل پایه را به‌صورت محلی انجام می‌دهد. اتصال به مدل هوش مصنوعی آنلاین نیازمند API امن و سرور است.</p><button class="primary" onclick="runLocalCoach()">تحلیل وضعیت و پیشنهاد اقدام</button><div id="aiResult" class="card" style="background:#f5f2ff"></div></div>`;
+ if(k==="search")return `<div class="module-form"><label>عبارت جست‌وجو</label><input id="mQuery" type="text" placeholder="عنوان هدف، تسک، پروژه یا یادداشت"><button class="primary" onclick="runSearch()">جست‌وجو</button><div id="searchResult"></div></div>`;
+ return "";
+}
+function submitModule(k){
+ const val=id=>document.getElementById(id)?.value?.trim()||"";
+ if(k==="projects")addRecord(k,{title:val("mTitle"),dueDate:val("mDate"),description:val("mDesc")});
+ if(k==="team")addRecord(k,{title:val("mTitle"),role:val("mRole"),contact:val("mDate")});
+ if(k==="notes")addRecord(k,{title:val("mTitle"),body:val("mDesc")});
+ if(k==="habits")addRecord(k,{title:val("mTitle"),frequency:val("mRole"),streak:0,checks:[]});
+ if(k==="finance")addRecord(k,{title:val("mTitle"),amount:Number(val("mAmount")||0),type:val("mType"),description:val("mDesc")});
+ if(k==="meetings")addRecord(k,{title:val("mTitle"),date:val("mDate"),minutes:val("mDesc")});
+ if(k==="kpi")addRecord(k,{title:val("mTitle"),target:Number(val("mTarget")||0),current:Number(val("mCurrent")||0)});
+ if(k==="calendarItems")addRecord(k,{title:val("mTitle"),date:val("mDate"),time:val("mTime")});
+}
+function renderModule(k){
+ if(k==="calendar")k="calendarItems";
+ const form=document.getElementById("moduleForm"),list=document.getElementById("moduleList");
+ if(k==="ai"||k==="search"){form.innerHTML=formMarkup(k);list.innerHTML="";return;}
+ form.innerHTML=`<div class="muted">اطلاعات در فضای «${{personal:"شخصی",business:"کسب‌وکار",shared:"مشترک"}[activeWorkspace]}» ذخیره می‌شود.</div>`+formMarkup(k);
+ const arr=modules[k]||[];
+ list.innerHTML=`<div class="section-title"><h2>موارد ثبت‌شده</h2><small>${arr.length.toLocaleString("fa-IR")} مورد</small></div>`+
+ (arr.length?`<div class="module-list">${arr.map(x=>`<div class="module-record"><h3>${esc(x.title||"بدون عنوان")}</h3><p>${esc(x.description||x.body||x.minutes||x.role||x.frequency||"")}</p><span class="meta">${esc(x.workspace||"personal")}</span>${x.dueDate?`<span class="meta">مهلت: ${esc(x.dueDate)}</span>`:""}${x.date?`<span class="meta">تاریخ: ${esc(x.date)}</span>`:""}${x.amount!==undefined?`<span class="meta">${Number(x.amount).toLocaleString("fa-IR")} تومان · ${x.type==="expense"?"هزینه":"بودجه"}</span>`:""}${x.target!==undefined?`<span class="meta">هدف: ${x.target} · فعلی: ${x.current}</span>`:""}<button class="ghost" onclick="removeRecord('${k}',${x.id})">حذف</button></div>`).join("")}</div>`:'<div class="card muted">هنوز موردی ثبت نشده است.</div>');
+}
+function runLocalCoach(){
+ const open=tasks.filter(t=>t.status!=="done").length,late=tasks.filter(t=>t.status!=="done"&&t.dueDate&&new Date(t.dueDate)<new Date()).length;
+ document.getElementById("aiResult").innerHTML=`<b>گزارش محلی</b><p>تسک‌های باز: ${open}</p><p>تسک‌های دارای مهلت گذشته: ${late}</p><p>تعداد پروژه‌ها: ${modules.projects.length}</p><p>پیشنهاد: ابتدا تسک‌های دارای مهلت گذشته را بررسی کن و برای هر هدف ۳ اقدام اولویت‌دار هفته را انتخاب کن.</p><small>این تحلیل آفلاین و ساده است؛ مدل زبانی آنلاین متصل نشده است.</small>`;
+}
+function runSearch(){
+ const q=(document.getElementById("mQuery").value||"").toLowerCase(),found=[];
+ data.forEach(g=>{if(g.title.toLowerCase().includes(q))found.push("هدف: "+g.title);g.axes.forEach(a=>a.tasks.forEach(t=>{if(t.title.toLowerCase().includes(q))found.push("اقدام: "+t.title)}))});
+ tasks.forEach(t=>{if(t.title.toLowerCase().includes(q))found.push("تسک: "+t.title)});
+ moduleKeys.forEach(k=>(modules[k]||[]).forEach(x=>{if(JSON.stringify(x).toLowerCase().includes(q))found.push((moduleLabels[k]||k)+": "+(x.title||""))}));
+ document.getElementById("searchResult").innerHTML=found.length?`<div class="card">${found.map(x=>`<p>${esc(x)}</p>`).join("")}</div>`:'<p class="muted">نتیجه‌ای پیدا نشد.</p>';
+}
+
+function render(){
+ const totalGoals=data.length, allActions=data.reduce((s,g)=>s+counts(g).total,0), doneActions=data.reduce((s,g)=>s+counts(g).done,0);
+ document.getElementById("goalCount").textContent=totalGoals.toLocaleString("fa-IR");
+ document.getElementById("taskCount").textContent=allActions.toLocaleString("fa-IR");
+ document.getElementById("doneCount").textContent=doneActions.toLocaleString("fa-IR");
+ const openCount=tasks.filter(t=>t.status!=="done").length+data.reduce((s,g)=>s+counts(g).total-counts(g).done,0);
+ const openEl=document.getElementById("openTaskCount");if(openEl)openEl.textContent=openCount.toLocaleString("fa-IR");
+ const progEl=document.getElementById("overallProgress");if(progEl)progEl.textContent=(totalGoals?Math.round(data.reduce((s,g)=>s+pct(g),0)/totalGoals):0).toLocaleString("fa-IR")+"٪";
+ document.getElementById("goalCards").innerHTML=data.map((g,i)=>`<div class="card"><div class="goal"><div><h3>${esc(g.title)}</h3><p>${esc(g.detail||"هدف شخصی")}</p></div><span class="pill">${pct(g).toLocaleString("fa-IR")}٪</span></div><div class="progress"><i style="width:${pct(g)}%"></i></div><div class="goal-edit-row"><button class="ghost" onclick="selectGoal(${i})">مشاهده ماندالا</button><button class="ghost" onclick="editGoalAt(${i})">✎ ویرایش</button></div></div>`).join("");
+ const upcoming=document.getElementById("homeUpcoming");if(upcoming){const due=tasks.filter(t=>t.status!=="done"&&t.dueDate).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0,4);upcoming.innerHTML=due.length?due.map(t=>{const g=data.find(x=>x.id===t.goalId);return `<div class="home-action"><div class="action-text">${esc(t.title)}<small>${esc(g?.title||"هدف")}</small></div><span class="pill">${esc(t.dueDate)}</span></div>`}).join(""):'<div class="card muted">فعلاً تسک زمان‌دار ثبت نشده است. برای پیگیری بهتر، به تسک‌ها مهلت بده.</div>';}
+ if(active()){
+  document.getElementById("matrixTitle").textContent=active().title;
+  document.getElementById("matrixGoalTitle").textContent=active().title;
+  document.getElementById("matrixGoalDetail").textContent=active().detail||"برای این هدف توضیحی ثبت نشده است.";
+  document.getElementById("matrixGoalPct").textContent=pct(active()).toLocaleString("fa-IR")+"٪";
+  document.getElementById("matrixGoalBar").style.width=pct(active())+"%";
+  const positions=[1,2,3,0,-1,4,7,6,5];
+  document.getElementById("mandala").innerHTML=positions.map(i=>{
+   if(i===-1)return `<button class="cell center" onclick="editGoalAll()"><b>◎</b><span>هدف مرکزی<br>${esc(active().title)}</span><div class="cell-pct">ویرایش هدف</div></button>`;
+   const a=active().axes[i],done=a.tasks.filter(t=>t.done).length,progress=Math.round(done/Math.max(1,a.tasks.length)*100);
+   return `<button class="cell" onclick="openAxis(${i})"><b>${(i+1).toLocaleString("fa-IR")}</b><span>${esc(a.name)}</span><div class="mini-progress"><i style="width:${progress}%"></i></div><div class="cell-pct">${progress.toLocaleString("fa-IR")}٪ · ${done.toLocaleString("fa-IR")} از ۸</div></button>`;
+  }).join("");
+  let c=counts(active());document.getElementById("reportBody").innerHTML=`<h3>${esc(active().title)}</h3><div class="progress"><i style="width:${pct(active())}%"></i></div><p>${c.done.toLocaleString("fa-IR")} از ${c.total.toLocaleString("fa-IR")} اقدام انجام شده · پیشرفت ${pct(active()).toLocaleString("fa-IR")}٪</p><p class="muted">این درصد فقط میزان تیک‌زدن اقدامات را نشان می‌دهد، نه تضمین تحقق نتیجه نهایی.</p>`;
+ }
+}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function show(id,btn){document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");}
+function selectGoal(i){current=i;render();show("matrix");}
+function openAxis(i){axisIndex=i;let a=active().axes[i];document.getElementById("axisTitle").textContent=a.name;document.getElementById("axisProgress").textContent=a.tasks.filter(t=>t.done).length+" از ۸ اقدام";document.getElementById("tasks").innerHTML=`<div class="card"><div class="goal-edit-row"><button class="ghost" onclick="editAxis(${i})">✎ ویرایش محور</button><button class="ghost" onclick="editAxisNote(${i})">📝 یادداشت محور</button></div><p class="muted">${esc(a.note||"یادداشتی برای این محور ثبت نشده است.")}</p>${a.reminder?`<div class="reminder-line">یادآوری: ${esc(a.reminder)}</div>`:""}</div>`+a.tasks.map((t,j)=>`<div class="item ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${i},${j},this.checked)"><label>${esc(t.title)}</label><button class="ghost" onclick="editAction(${i},${j})">✎</button><button class="ghost" onclick="addTaskForAction(${i},${j})" title="افزودن به تسک‌ها">＋</button></div><div class="note-box"><div class="muted">${esc(t.note||"بدون یادداشت")}</div>${t.reminder?`<div class="reminder-line">یادآوری: ${esc(t.reminder)}</div>`:""}</div>`).join("");show("axis");}
+function editGoalAt(i){current=i;editGoalAll();}
+function editGoalAll(){const g=active();if(!g)return;const title=prompt("عنوان هدف اصلی:",g.title);if(title===null)return;if(!title.trim()){alert("عنوان هدف نمی‌تواند خالی باشد.");return;}g.title=title.trim();const detail=prompt("شرح یا نتیجه هدف:",g.detail||"");if(detail!==null)g.detail=detail.trim();for(let i=0;i<8;i++){const name=prompt("عنوان محور "+(i+1)+":",g.axes[i].name);if(name!==null&&name.trim())g.axes[i].name=name.trim();}save();toast("عنوان هدف و محورهای اصلی ذخیره شد.");}
+function editGoalNote(){const g=active();if(!g)return;const note=prompt("یادداشت هدف:",g.note||"");if(note!==null){g.note=note;save();}}
+function editAxis(i){const a=active().axes[i];const name=prompt("عنوان محور:",a.name);if(name!==null&&name.trim())a.name=name.trim();const reminder=prompt("زمان یادآوری (مثلاً ۱۴۰۵/۱۰/۳۰ ساعت ۹):",a.reminder||"");if(reminder!==null)a.reminder=reminder;save();openAxis(i);}
+function editAxisNote(i){const a=active().axes[i];const note=prompt("یادداشت محور:",a.note||"");if(note!==null){a.note=note;save();openAxis(i);}}
+function editAction(i,j){const t=active().axes[i].tasks[j];const title=prompt("عنوان اقدام:",t.title);if(title!==null&&title.trim())t.title=title.trim();const note=prompt("یادداشت اقدام:",t.note||"");if(note!==null)t.note=note;const reminder=prompt("زمان یادآوری (مثلاً ۱۴۰۵/۱۰/۳۰ ساعت ۹):",t.reminder||"");if(reminder!==null)t.reminder=reminder;save();openAxis(i);}
+function toggleTask(i,j,v){active().axes[i].tasks[j].done=v;save();openAxis(i);}
+function editTask(i,j,v){active().axes[i].tasks[j].title=v.trim()||active().axes[i].tasks[j].title;save();}
+function newGoal(){show("new");document.getElementById("newTitle").focus();}
+function createGoal(){let title=document.getElementById("newTitle").value.trim();if(!title){alert("عنوان هدف را وارد کن.");return;}let detail=document.getElementById("newDetail").value.trim();data.push({id:Date.now(),title,detail,axes:Array.from({length:8},(_,i)=>({name:"محور "+(i+1),tasks:generic.map(t=>({title:t,done:false}))}))});current=data.length-1;document.getElementById("newTitle").value="";document.getElementById("newDetail").value="";save();show("matrix");}
+
+function toast(msg){const el=document.getElementById("toast");el.textContent=msg;el.style.display="block";clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>el.style.display="none",2800);}
+function makeBackup(){
+ return JSON.stringify({format:"SMART_GOAL_MATRIX_BACKUP",schemaVersion:1,appVersion:"1.6",createdAt:new Date().toISOString(),data:data,tasks:tasks,modules:modules,workspace:activeWorkspace},null,2);
+}
+function backupNow(){
+ const payload=makeBackup();
+ if(window.AndroidBackup && AndroidBackup.exportBackup){AndroidBackup.exportBackup(payload);return;}
+ const blob=new Blob([payload],{type:"application/json"});
+ const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download="SMART_GOAL_MATRIX_backup.json";a.click();URL.revokeObjectURL(url);
+ toast("فایل پشتیبان آماده شد.");
+}
+function restoreFromBackup(){
+ if(window.AndroidBackup && AndroidBackup.requestRestore){AndroidBackup.requestRestore();return;}
+ const picker=document.createElement("input");picker.type="file";picker.accept=".json,application/json";
+ picker.onchange=()=>{const f=picker.files[0];if(!f)return;const reader=new FileReader();reader.onload=()=>restoreBackup(String(reader.result));reader.readAsText(f);};
+ picker.click();
+}
+function restoreBackup(raw){
+ try{
+  const obj=typeof raw==="string"?JSON.parse(raw):raw;
+  if(obj.format!=="SMART_GOAL_MATRIX_BACKUP"||!Array.isArray(obj.data)||!Array.isArray(obj.tasks))throw new Error("invalid");
+  if(!confirm("بازیابی اطلاعات، اطلاعات فعلی این برنامه را جایگزین می‌کند. ادامه می‌دهی؟"))return;
+  data=obj.data.map(normalizeGoal);tasks=Array.isArray(obj.tasks)?obj.tasks:[];current=0;localStorage.setItem("sgm_data",JSON.stringify(data));localStorage.setItem("sgm_tasks",JSON.stringify(tasks));
+  if(obj.modules){modules=obj.modules;moduleKeys.forEach(k=>{modules[k]=Array.isArray(modules[k])?modules[k]:[];saveModule(k);});}
+  if(obj.workspace){activeWorkspace=obj.workspace;localStorage.setItem("sgm_workspace",activeWorkspace);}
+  render();renderTasks();updateBackupStatus();toast("اطلاعات با موفقیت بازیابی شد.");
+ }catch(e){toast("فایل پشتیبان معتبر نیست یا قابل خواندن نیست.");}
+}
+function backupFinished(ok,message){
+ if(ok)toast("فایل پشتیبان با موفقیت ذخیره شد.");
+ else toast(message||"ذخیره فایل پشتیبان انجام نشد.");
+}
+function updateBackupStatus(){
+ const el=document.getElementById("backupStatus");if(!el)return;
+ const countGoals=data.length;const countTasks=tasks.length;
+ el.textContent=`روی این دستگاه ${countGoals.toLocaleString("fa-IR")} هدف و ${countTasks.toLocaleString("fa-IR")} تسک ذخیره شده است. پروژه‌ها: ${modules.projects.length} · یادداشت‌ها: ${modules.notes.length} · عادت‌ها: ${modules.habits.length}.`;
+}
+
+render();
+renderTasks();
+updateBackupStatus();
+</script></body></html>
